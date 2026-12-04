@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marc Yeh | C# / .NET Developer Portfolio</title>
+<meta name="description" content="C# / .NET developer: Excel report automation, custom admin systems, API and payment integration, LINE chatbots, AI integration, web scraping, and open-source backend systems for payments, loyalty, risk alerts and multilingual support.">
+<meta property="og:title" content="Marc Yeh | C# / .NET Developer Portfolio">
+<meta property="og:description" content="Report automation, admin systems, API integration, chatbots, AI and web scraping, plus backend systems: a payment gateway simulator, a loyalty engine, real-time risk alerts and more.">
+<meta property="og:image" content="https://marc-yulin.github.io/images/systems-risk.png">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="en" href="https://marc-yulin.github.io/en/">
+<link rel="alternate" hreflang="zh-Hant" href="https://marc-yulin.github.io/">
+<style>
+  :root {
+    --bg: #f7f8fa; --surface: #ffffff; --text: #1f2937; --muted: #6b7280; --line: #e5e7eb;
+    --accent: #2f5597; --accent-soft: #e8eef9; --chip: #f1f5f9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f141b; --surface: #171e27; --text: #e5e7eb; --muted: #9aa4b2; --line: #273140;
+      --accent: #7aa2e3; --accent-soft: #1d2a3d; --chip: #1f2833;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.65; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header.hero { padding: 72px 0 48px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .04em; }
+  .lang { font-size: 14px; color: var(--muted); }
+  .lang a { font-weight: 700; text-decoration: none; }
+  .hero h1 { font-size: clamp(26px, 5vw, 46px); word-break: break-word; line-height: 1.25; margin-bottom: 16px; }
+  .hero p { font-size: 18px; color: var(--muted); max-width: 720px; }
+  .hero .actions { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); background: var(--surface); }
+  section { padding: 40px 0; }
+  h2 { font-size: 26px; margin-bottom: 8px; }
+  .lead { color: var(--muted); margin-bottom: 24px; }
+  .grid { display: grid; gap: 16px; }
+  .problems { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+  .problem { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .problem .pain { color: var(--muted); font-size: 15px; }
+  .problem .fix { font-weight: 700; margin-top: 6px; }
+  .problem .fix::before { content: "→ "; color: var(--accent); }
+  .works { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+  .work { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .work .shot { aspect-ratio: 16 / 10; background: var(--chip); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .work .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+  .work .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .work h3 { font-size: 19px; }
+  .work p { color: var(--muted); font-size: 15px; }
+  .work ul { padding-left: 18px; font-size: 15px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .tags span { background: var(--chip); border-radius: 999px; padding: 2px 10px; font-size: 13px; color: var(--muted); }
+  .work .link { font-weight: 700; text-decoration: none; margin-top: 6px; }
+  .steps { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); counter-reset: step; }
+  .step { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; counter-increment: step; }
+  .step::before { content: counter(step); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+  .step h3 { font-size: 17px; }
+  .step p { color: var(--muted); font-size: 15px; }
+  .notice { background: var(--accent-soft); border-radius: 12px; padding: 16px 20px; font-size: 15px; }
+  @media (max-width: 600px) { .hero h1 br { display: none; } header.hero { padding: 48px 0 32px; } }
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 24px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="eyebrow">Marc Yeh | C# / .NET Developer</div>
+      <div class="lang">English · <a href="../" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div>
+    </div>
+    <h1>When your systems can't do it <br>and people are doing it by hand, I can help.</h1>
+    <p>I build back-office systems, third-party API integrations, reporting and internal business tools, and turn messy manual processes into reliable software. Every project below comes with full source code and real screenshots.</p>
+    <div class="actions">
+      <a class="btn primary" href="#works">See projects</a>
+      <a class="btn ghost" href="#systems">Backend systems</a>
+      <a class="btn ghost" href="https://github.com/Marc-YULIN">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>Your problem, my approach</h2>
+    <p class="lead">I start by learning how you work today, then automate the part that matters. No features you won't use.</p>
+    <div class="grid problems">
+      <div class="problem"><div class="pain">Hours every day copying, pasting and cleaning up Excel files</div><div class="fix">Report automation, one click</div></div>
+      <div class="problem"><div class="pain">Customers, orders and stock tracked in spreadsheets, and off-the-shelf software doesn't fit</div><div class="fix">A custom admin system</div></div>
+      <div class="problem"><div class="pain">Payments, shipping or other systems still reconciled by hand</div><div class="fix">API integration with automatic sync</div></div>
+      <div class="problem"><div class="pain">Customers keep asking the same questions in chat</div><div class="fix">A chatbot that answers 24/7</div></div>
+      <div class="problem"><div class="pain">You want to use AI but don't know where to start</div><div class="fix">AI that sorts documents and answers from your own data</div></div>
+      <div class="problem"><div class="pain">The data you need is spread across websites, one page at a time</div><div class="fix">A custom scraper that exports to Excel</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <h2>Client-style projects</h2>
+    <p class="lead">Working demos with fictional data and public source code. Their screens use Traditional Chinese sample data; I build English interfaces too.</p>
+    <div class="grid works">
+      <article class="work">
+        <div class="shot"><img src="../images/order-admin.png" alt="Order admin dashboard" loading="lazy"></div>
+        <div class="body">
+          <h3>Order admin dashboard with payment integration</h3>
+          <p>Customers, products and stock, and orders for a small online shop. Integrated with the ECPay payment gateway: payment notifications are verified, then the order is updated automatically.</p>
+          <ul>
+            <li>Admin and staff roles, enforced on the server</li>
+            <li>Signature verification; a repeated notification is processed only once</li>
+            <li>28 automated tests</li>
+          </ul>
+          <div class="tags"><span>ASP.NET Core</span><span>EF Core</span><span>ECPay</span><span>Excel export</span></div>
+          <a class="link" href="https://github.com/Marc-YULIN/order-admin-demo">View source →</a>
+        </div>
+      </article>
+      <article class="work">
+        <div class="shot"><img src="../images/ai-assistant.png" alt="Excel output of the AI document assistant: category, summary, key points, to-dos and urgency" loading="lazy"></div>
+        <div class="body">
+          <h3>AI document assistant and knowledge-base Q&amp;A</h3>
+          <p>Complaint emails, invoices and meeting notes are classified and summarized, with to-dos and urgency; the Q&amp;A answers only from company documents and cites the source.</p>
+          <ul>
+            <li>Claude with structured outputs</li>
+            <li>If the answer isn't in the documents, it says so</li>
+          </ul>
+          <div class="tags"><span>C# / .NET</span><span>Claude API</span><span>ClosedXML</span></div>
+          <a class="link" href="https://github.com/Marc-YULIN/ai-assistant-demo">View source →</a>
+        </div>
+      </article>
+      <article class="work">
+        <div class="shot"><img src="../images/excel.png" alt="Summary Excel report merged from three branch reports" loading="lazy"></div>
+        <div class="body">
+          <h3>Excel report automation</h3>
+          <p>Three branch reports in different formats are merged in one click into a summary, product ranking, details and a list of problem rows, in 0.5 seconds.</p>
+          <ul>
+            <li>Finds the header row, cleans blanks and numbers stored as text</li>
+            <li>Rows it can't fix are listed separately, never silently miscounted</li>
+          </ul>
+          <div class="tags"><span>C# / .NET</span><span>ClosedXML</span><span>Bogus</span></div>
+          <a class="link" href="https://github.com/Marc-YULIN/excel-automation-demo">View source →</a>
+        </div>
+      </article>
+      <article class="work">
+        <div class="shot"><img src="../images/linebot.png" alt="Real LINE chat: opening hours, parking, pet policy and the reply when there is no answer" loading="lazy"></div>
+        <div class="body">
+          <h3>LINE Official Account chatbot</h3>
+          <p>FAQ auto-replies for a coffee shop. Customers can ask in their own words and still get the right answer, with quick-reply buttons.</p>
+          <ul>
+            <li>LINE signature verification; FAQ edits take effect without a restart</li>
+            <li>Can be extended to AI support or booking lookups</li>
+          </ul>
+          <div class="tags"><span>ASP.NET Core</span><span>LINE Messaging API</span></div>
+          <a class="link" href="https://github.com/Marc-YULIN/linebot-demo">View source →</a>
+        </div>
+      </article>
+      <article class="work">
+        <div class="shot"><img src="../images/scraper.png" alt="Excel output from the web scraper" loading="lazy"></div>
+        <div class="body">
+          <h3>Web scraping to Excel</h3>
+          <p>Follows pagination and visits each detail page, turning public data into a formatted Excel workbook.</p>
+          <ul>
+            <li>1-second delay between requests, automatic retries</li>
+            <li>Only public data that may be collected</li>
+          </ul>
+          <div class="tags"><span>C# / .NET</span><span>AngleSharp</span><span>ClosedXML</span></div>
+          <a class="link" href="https://github.com/Marc-YULIN/scraper-demo">View source →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="systems">
+  <div class="wrap">
+    <h2>Backend systems</h2>
+    <p class="lead">Years of work on third-party integrations, membership, risk and support systems, rebuilt as public projects with synthetic data. Each has automated tests, GitHub Actions CI and English documentation.</p>
+    <div class="grid works">
+      <article class="work">
+        <div class="shot"><img src="../images/systems-transfer.png" alt="Sample bank transfer receipt, verified as matching the order" loading="lazy"></div>
+        <div class="body">
+          <h3>Transfer proof verifier</h3>
+          <p>Upload a bank-transfer screenshot or screen recording; the amount, account and name are extracted and compared with the order, and a dispute opens automatically on a mismatch.</p>
+          <ul>
+            <li>One-time links consumed atomically; results sent to merchants as JWS-signed webhooks</li>
+            <li>FFmpeg frame extraction skips loading screens; OCR or Gemini extraction is swappable</li>
+            <li>52 automated tests</li>
+          </ul>
+          <div class="tags"><span>ASP.NET Core</span><span>Redis</span><span>FFmpeg</span><span>OCR</span><span>JWS</span></div>
+          <a class="link" href="https://github.com/Marc-YULIN/transfer-proof-verifier">View source →</a>
+        </div>
+      </article>
+      <article class="work">
+        <div class="shot"><img src="../images/systems-payment.png" alt="Callback journal: a bad signature is rejected, then the retry succeeds" loading="lazy"></div>
+        <div class="body">
+          <h3>Payment gateway simulator</h3>
+          <p>Simulates third-party orders and asynchronous callbacks with injected delays, duplicates, reordering and bad signatures, so an integration is fully tested before it goes live.</p>
+          <ul>
+            <li>MD5, HMAC and RSA signing; timestamp and nonce replay protection</li>
+            <li>Outbox with exponential backoff, plus an idempotent receiver example</li>
+            <li>141 automated tests</li>
+          </ul>
+          <div class="tags"><span>ASP.NET Core</span><span>Razor Pages</span><span>Signing</span><span>Outbox</span></div>
+          <a class="link" href="https://github.com/Marc-YULIN/payment-gateway-simulator">View source →</a>
+        </div>
+      </article>
+      <article class="work">
+        <div class="shot"><img src="../images/systems-loyalty.png" alt="Loyalty engine API reference" loading="lazy"></div>
+        <div class="body">
+          <h3>Loyalty engine</h3>
+          <p>Membership tiers, instant cashback, leaderboard campaigns and coupons, built for consistent balances and correctness under high concurrency.</p>
+          <ul>
+            <li>Ledger, optimistic locking and idempotency keys: concurrent claims never overpay</li>
+            <li>Redis leaderboards that fall back to the database on failure</li>
+            <li>73 automated tests</li>
+          </ul>
+          <div class="tags"><span>ASP.NET Core</span><span>EF Core</span><span>Redis</span><span>Idempotency</span></div>
+          <a class="link" href="https://github.com/Marc-YULIN/loyalty-engine">View source →</a>
+        </div>
+      </article>
+      <article class="work">
+        <div class="shot"><img src="../images/systems-allowlist.png" alt="IP allowlist admin console" loading="lazy"></div>
+        <div class="body">
+          <h3>IP allowlist manager with Cloudflare sync</h3>
+          <p>Manages allowed and blocked IPs per environment, syncs them reliably to Cloudflare Lists through an outbox, and regularly checks local and remote lists for drift.</p>
+          <ul>
+            <li>When a remote result is unknown, it checks before retrying instead of resending blindly</li>
+            <li>JWT for admins; scoped API keys for system integrations</li>
+            <li>85 backend + 35 frontend automated tests</li>
+          </ul>
+          <div class="tags"><span>ASP.NET Core</span><span>Vue 3</span><span>TypeScript</span><span>PostgreSQL</span><span>Cloudflare</span></div>
+          <a class="link" href="https://github.com/Marc-YULIN/ip-allowlist-manager">View source →</a>
+        </div>
+      </article>
+      <article class="work">
+        <div class="shot"><img src="../images/systems-risk.png" alt="Real-time transaction risk alert dashboard" loading="lazy"></div>
+        <div class="body">
+          <h3>Real-time transaction risk alerts</h3>
+          <p>A rule engine detects large single transactions, high velocity and payout accounts shared across members, pushes alerts to a live dashboard and sends Telegram notifications.</p>
+          <ul>
+            <li>Duplicate alerts are merged; notifications filtered by currency and severity</li>
+            <li>SignalR live dashboard; messages in English, Chinese and Korean</li>
+            <li>49 automated tests</li>
+          </ul>
+          <div class="tags"><span>ASP.NET Core</span><span>SignalR</span><span>Telegram Bot</span><span>Rule engine</span></div>
+          <a class="link" href="https://github.com/Marc-YULIN/risk-alert-notifier">View source →</a>
+        </div>
+      </article>
+      <article class="work">
+        <div class="shot"><img src="../images/systems-faq.png" alt="Four-language FAQ chat widget" loading="lazy"></div>
+        <div class="body">
+          <h3>Four-language FAQ support bot</h3>
+          <p>Support in Traditional Chinese, English, Korean and Vietnamese: local search answers first, an LLM steps in only when confidence is low and may answer only from the FAQ, and anything else goes to a human.</p>
+          <ul>
+            <li>Custom BM25 with CJK n-grams and synonyms</li>
+            <li>88-question, four-language set for automatic hit-rate evaluation</li>
+            <li>71 automated tests</li>
+          </ul>
+          <div class="tags"><span>ASP.NET Core</span><span>BM25</span><span>Gemini</span><span>RAG</span></div>
+          <a class="link" href="https://github.com/Marc-YULIN/multilingual-faq-bot">View source →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How we work together</h2>
+    <p class="lead">Fully remote. A small working version first, then more features as you need them.</p>
+    <div class="grid steps">
+      <div class="step"><h3>Tell me what you need</h3><p>Share examples (links, Excel files, how you do it today). Please remove personal data first.</p></div>
+      <div class="step"><h3>Plan and quote</h3><p>I explain feasibility, approach, timeline and cost, and flag anything out of scope up front.</p></div>
+      <div class="step"><h3>Early sample</h3><p>You review a small part first to confirm the direction before the full build.</p></div>
+      <div class="step"><h3>Delivery and support</h3><p>Code plus a written guide with screenshots, and a free bug-fix period after delivery.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="notice">Not offered: bypassing logins or CAPTCHAs, collecting personal data, or scraping sites whose terms forbid it.</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2026 Marc Yeh | Source code: <a href="https://github.com/Marc-YULIN">github.com/Marc-YULIN</a>
+  </div>
+</footer>
+</body>
+</html>

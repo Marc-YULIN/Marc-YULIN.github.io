@@ -9,6 +9,8 @@
 <meta property="og:description" content="報表自動化、管理系統、API 串接、LINE 機器人、AI 串接、網頁資料擷取，以及 API 回呼模擬器、會員忠誠度引擎、風險告警等後端系統作品。">
 <meta property="og:image" content="https://marc-yulin.github.io/images/order-admin.png">
 <meta property="og:type" content="website">
+<link rel="alternate" hreflang="zh-Hant" href="https://marc-yulin.github.io/">
+<link rel="alternate" hreflang="en" href="https://marc-yulin.github.io/en/">
 <style>
   :root {
     --bg: #f7f8fa; --surface: #ffffff; --text: #1f2937; --muted: #6b7280; --line: #e5e7eb;
@@ -25,7 +27,10 @@
   a { color: var(--accent); }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
   header.hero { padding: 72px 0 48px; }
-  .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .04em; margin-bottom: 10px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .04em; }
+  .lang { font-size: 14px; color: var(--muted); }
+  .lang a { font-weight: 700; text-decoration: none; }
   .hero h1 { font-size: clamp(26px, 5vw, 46px); word-break: break-word; line-height: 1.3; margin-bottom: 16px; }
   .hero p { font-size: 18px; color: var(--muted); max-width: 720px; }
   .hero .actions { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
@@ -65,7 +70,10 @@
 <body>
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow">Marc Yeh｜C# / .NET 軟體工程師</div>
+    <div class="topbar">
+      <div class="eyebrow">Marc Yeh｜C# / .NET 軟體工程師</div>
+      <div class="lang">繁體中文 · <a href="en/" hreflang="en" lang="en">English</a></div>
+    </div>
     <h1>系統做不到、只能靠人力硬撐的工作，<br>交給我。</h1>
     <p>長期開發後台管理、第三方 API 整合、報表與企業內部系統，擅長把雜亂的流程變成穩定好用的工具。下面每一件作品都附完整原始碼和實際執行畫面。</p>
     <div class="actions">
