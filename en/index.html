@@ -1,297 +1,75 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marc Yeh | C# / .NET Developer Portfolio</title>
-<meta name="description" content="C# / .NET developer: Excel report automation, custom admin systems, API and payment integration, LINE chatbots, AI integration, web scraping, and open-source backend systems for payments, loyalty, risk alerts and multilingual support.">
-<meta property="og:title" content="Marc Yeh | C# / .NET Developer Portfolio">
-<meta property="og:description" content="Report automation, admin systems, API integration, chatbots, AI and web scraping, plus backend systems: a payment gateway simulator, a loyalty engine, real-time risk alerts and more.">
-<meta property="og:image" content="https://marc-yulin.github.io/images/systems-risk.png">
-<meta property="og:type" content="website">
-<link rel="alternate" hreflang="en" href="https://marc-yulin.github.io/en/">
-<link rel="alternate" hreflang="zh-Hant" href="https://marc-yulin.github.io/">
-<style>
-  :root {
-    --bg: #f7f8fa; --surface: #ffffff; --text: #1f2937; --muted: #6b7280; --line: #e5e7eb;
-    --accent: #2f5597; --accent-soft: #e8eef9; --chip: #f1f5f9;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0f141b; --surface: #171e27; --text: #e5e7eb; --muted: #9aa4b2; --line: #273140;
-      --accent: #7aa2e3; --accent-soft: #1d2a3d; --chip: #1f2833;
-    }
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--text); font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.65; }
-  a { color: var(--accent); }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-  header.hero { padding: 72px 0 48px; }
-  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-  .eyebrow { color: var(--accent); font-weight: 700; letter-spacing: .04em; }
-  .lang { font-size: 14px; color: var(--muted); }
-  .lang a { font-weight: 700; text-decoration: none; }
-  .hero h1 { font-size: clamp(26px, 5vw, 46px); word-break: break-word; line-height: 1.25; margin-bottom: 16px; }
-  .hero p { font-size: 18px; color: var(--muted); max-width: 720px; }
-  .hero .actions { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn { display: inline-block; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 700; }
-  .btn.primary { background: var(--accent); color: #fff; }
-  .btn.ghost { border: 1px solid var(--line); color: var(--text); background: var(--surface); }
-  section { padding: 40px 0; }
-  h2 { font-size: 26px; margin-bottom: 8px; }
-  .lead { color: var(--muted); margin-bottom: 24px; }
-  .grid { display: grid; gap: 16px; }
-  .problems { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
-  .problem { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
-  .problem .pain { color: var(--muted); font-size: 15px; }
-  .problem .fix { font-weight: 700; margin-top: 6px; }
-  .problem .fix::before { content: "→ "; color: var(--accent); }
-  .works { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
-  .work { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
-  .work .shot { aspect-ratio: 16 / 10; background: var(--chip); border-bottom: 1px solid var(--line); overflow: hidden; }
-  .work .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
-  .work .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-  .work h3 { font-size: 19px; }
-  .work p { color: var(--muted); font-size: 15px; }
-  .work ul { padding-left: 18px; font-size: 15px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
-  .tags span { background: var(--chip); border-radius: 999px; padding: 2px 10px; font-size: 13px; color: var(--muted); }
-  .work .link { font-weight: 700; text-decoration: none; margin-top: 6px; }
-  .steps { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); counter-reset: step; }
-  .step { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; counter-increment: step; }
-  .step::before { content: counter(step); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; margin-bottom: 8px; }
-  .step h3 { font-size: 17px; }
-  .step p { color: var(--muted); font-size: 15px; }
-  .notice { background: var(--accent-soft); border-radius: 12px; padding: 16px 20px; font-size: 15px; }
-  @media (max-width: 600px) { .hero h1 br { display: none; } header.hero { padding: 48px 0 32px; } }
-  footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 24px; }
-</style>
-</head>
-<body>
-<header class="hero">
-  <div class="wrap">
-    <div class="topbar">
-      <div class="eyebrow">Marc Yeh | C# / .NET Developer</div>
-      <div class="lang">English · <a href="../" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></div>
-    </div>
-    <h1>When your systems can't do it <br>and people are doing it by hand, I can help.</h1>
-    <p>I build back-office systems, third-party API integrations, reporting and internal business tools, and turn messy manual processes into reliable software. Every project below comes with full source code and real screenshots.</p>
-    <div class="actions">
-      <a class="btn primary" href="#works">See projects</a>
-      <a class="btn ghost" href="#systems">Backend systems</a>
-      <a class="btn ghost" href="https://github.com/Marc-YULIN">GitHub</a>
-    </div>
-  </div>
-</header>
-
-<main>
-<section>
-  <div class="wrap">
-    <h2>Your problem, my approach</h2>
-    <p class="lead">I start by learning how you work today, then automate the part that matters. No features you won't use.</p>
-    <div class="grid problems">
-      <div class="problem"><div class="pain">Hours every day copying, pasting and cleaning up Excel files</div><div class="fix">Report automation, one click</div></div>
-      <div class="problem"><div class="pain">Customers, orders and stock tracked in spreadsheets, and off-the-shelf software doesn't fit</div><div class="fix">A custom admin system</div></div>
-      <div class="problem"><div class="pain">Payments, shipping or other systems still reconciled by hand</div><div class="fix">API integration with automatic sync</div></div>
-      <div class="problem"><div class="pain">Customers keep asking the same questions in chat</div><div class="fix">A chatbot that answers 24/7</div></div>
-      <div class="problem"><div class="pain">You want to use AI but don't know where to start</div><div class="fix">AI that sorts documents and answers from your own data</div></div>
-      <div class="problem"><div class="pain">The data you need is spread across websites, one page at a time</div><div class="fix">A custom scraper that exports to Excel</div></div>
-    </div>
-  </div>
-</section>
-
-<section id="works">
-  <div class="wrap">
-    <h2>Client-style projects</h2>
-    <p class="lead">Working demos with fictional data and public source code. Each one runs in English and Traditional Chinese.</p>
-    <div class="grid works">
-      <article class="work">
-        <div class="shot"><img src="../images/en/order-admin.png" alt="Order admin dashboard: revenue, orders by day, low stock and latest orders" loading="lazy"></div>
-        <div class="body">
-          <h3>Order admin dashboard with payment integration</h3>
-          <p>Customers, products and stock, and orders for a small online shop. Integrated with the ECPay payment gateway: payment notifications are verified, then the order is updated automatically.</p>
-          <ul>
-            <li>Admin and staff roles, enforced on the server</li>
-            <li>Signature verification; a repeated notification is processed only once</li>
-            <li>49 automated tests</li>
-          </ul>
-          <div class="tags"><span>ASP.NET Core</span><span>EF Core</span><span>ECPay</span><span>Excel export</span></div>
-          <a class="link" href="https://github.com/Marc-YULIN/order-admin-demo">View source →</a>
-        </div>
-      </article>
-      <article class="work">
-        <div class="shot"><img src="../images/en/ai-assistant.png" alt="Mixed documents sorted into one Excel file with urgent items first (demo mode output)" loading="lazy"></div>
-        <div class="body">
-          <h3>AI document assistant and knowledge-base Q&amp;A</h3>
-          <p>Complaint emails, invoices and meeting notes are classified and summarized, with to-dos and urgency; the Q&amp;A answers only from company documents and cites the source.</p>
-          <ul>
-            <li>Claude with structured outputs</li>
-            <li>If the answer isn't in the documents, it says so</li>
-          </ul>
-          <div class="tags"><span>C# / .NET</span><span>Claude API</span><span>ClosedXML</span></div>
-          <a class="link" href="https://github.com/Marc-YULIN/ai-assistant-demo">View source →</a>
-        </div>
-      </article>
-      <article class="work">
-        <div class="shot"><img src="../images/en/excel.png" alt="Before and after: three inconsistent branch files merged into one clean summary report" loading="lazy"></div>
-        <div class="body">
-          <h3>Excel report automation</h3>
-          <p>Three branch reports in different formats are merged in one click into a summary, product ranking, details and a list of problem rows, in 0.5 seconds.</p>
-          <ul>
-            <li>Finds the header row, cleans blanks and numbers stored as text</li>
-            <li>Rows it can't fix are listed separately, never silently miscounted</li>
-          </ul>
-          <div class="tags"><span>C# / .NET</span><span>ClosedXML</span><span>Bogus</span></div>
-          <a class="link" href="https://github.com/Marc-YULIN/excel-automation-demo">View source →</a>
-        </div>
-      </article>
-      <article class="work">
-        <div class="shot"><img src="../images/en/linebot.png" alt="English chat drawn from the bot's actual replies: opening hours, parking, pet policy and the reply when there is no answer" loading="lazy"></div>
-        <div class="body">
-          <h3>LINE Official Account chatbot</h3>
-          <p>FAQ auto-replies for a coffee shop. Customers can ask in their own words and still get the right answer, with quick-reply buttons.</p>
-          <ul>
-            <li>LINE signature verification; FAQ edits take effect without a restart</li>
-            <li>Can be extended to AI support or booking lookups</li>
-          </ul>
-          <div class="tags"><span>ASP.NET Core</span><span>LINE Messaging API</span></div>
-          <a class="link" href="https://github.com/Marc-YULIN/linebot-demo">View source →</a>
-        </div>
-      </article>
-      <article class="work">
-        <div class="shot"><img src="../images/en/scraper.png" alt="Scraper run log and the resulting Excel file" loading="lazy"></div>
-        <div class="body">
-          <h3>Web scraping to Excel</h3>
-          <p>Follows pagination and visits each detail page, turning public data into a formatted Excel workbook.</p>
-          <ul>
-            <li>1-second delay between requests, automatic retries</li>
-            <li>Only public data that may be collected</li>
-          </ul>
-          <div class="tags"><span>C# / .NET</span><span>AngleSharp</span><span>ClosedXML</span></div>
-          <a class="link" href="https://github.com/Marc-YULIN/scraper-demo">View source →</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="systems">
-  <div class="wrap">
-    <h2>Backend systems</h2>
-    <p class="lead">Years of work on third-party integrations, membership, risk and support systems, rebuilt as public projects with synthetic data. Each has automated tests, GitHub Actions CI and English documentation.</p>
-    <div class="grid works">
-      <article class="work">
-        <div class="shot"><img src="../images/systems-transfer.png" alt="Sample bank transfer receipt, verified as matching the order" loading="lazy"></div>
-        <div class="body">
-          <h3>Transfer proof verifier</h3>
-          <p>Upload a bank-transfer screenshot or screen recording; the amount, account and name are extracted and compared with the order, and a dispute opens automatically on a mismatch.</p>
-          <ul>
-            <li>One-time links consumed atomically; results sent to merchants as JWS-signed webhooks</li>
-            <li>FFmpeg frame extraction skips loading screens; OCR or Gemini extraction is swappable</li>
-            <li>52 automated tests</li>
-          </ul>
-          <div class="tags"><span>ASP.NET Core</span><span>Redis</span><span>FFmpeg</span><span>OCR</span><span>JWS</span></div>
-          <a class="link" href="https://github.com/Marc-YULIN/transfer-proof-verifier">View source →</a>
-        </div>
-      </article>
-      <article class="work">
-        <div class="shot"><img src="../images/systems-payment.png" alt="Callback journal: a bad signature is rejected, then the retry succeeds" loading="lazy"></div>
-        <div class="body">
-          <h3>Payment gateway simulator</h3>
-          <p>Simulates third-party orders and asynchronous callbacks with injected delays, duplicates, reordering and bad signatures, so an integration is fully tested before it goes live.</p>
-          <ul>
-            <li>MD5, HMAC and RSA signing; timestamp and nonce replay protection</li>
-            <li>Outbox with exponential backoff, plus an idempotent receiver example</li>
-            <li>141 automated tests</li>
-          </ul>
-          <div class="tags"><span>ASP.NET Core</span><span>Razor Pages</span><span>Signing</span><span>Outbox</span></div>
-          <a class="link" href="https://github.com/Marc-YULIN/payment-gateway-simulator">View source →</a>
-        </div>
-      </article>
-      <article class="work">
-        <div class="shot"><img src="../images/systems-loyalty.png" alt="Loyalty engine API reference" loading="lazy"></div>
-        <div class="body">
-          <h3>Loyalty engine</h3>
-          <p>Membership tiers, instant cashback, leaderboard campaigns and coupons, built for consistent balances and correctness under high concurrency.</p>
-          <ul>
-            <li>Ledger, optimistic locking and idempotency keys: concurrent claims never overpay</li>
-            <li>Redis leaderboards that fall back to the database on failure</li>
-            <li>73 automated tests</li>
-          </ul>
-          <div class="tags"><span>ASP.NET Core</span><span>EF Core</span><span>Redis</span><span>Idempotency</span></div>
-          <a class="link" href="https://github.com/Marc-YULIN/loyalty-engine">View source →</a>
-        </div>
-      </article>
-      <article class="work">
-        <div class="shot"><img src="../images/systems-allowlist.png" alt="IP allowlist admin console" loading="lazy"></div>
-        <div class="body">
-          <h3>IP allowlist manager with Cloudflare sync</h3>
-          <p>Manages allowed and blocked IPs per environment, syncs them reliably to Cloudflare Lists through an outbox, and regularly checks local and remote lists for drift.</p>
-          <ul>
-            <li>When a remote result is unknown, it checks before retrying instead of resending blindly</li>
-            <li>JWT for admins; scoped API keys for system integrations</li>
-            <li>85 backend + 35 frontend automated tests</li>
-          </ul>
-          <div class="tags"><span>ASP.NET Core</span><span>Vue 3</span><span>TypeScript</span><span>PostgreSQL</span><span>Cloudflare</span></div>
-          <a class="link" href="https://github.com/Marc-YULIN/ip-allowlist-manager">View source →</a>
-        </div>
-      </article>
-      <article class="work">
-        <div class="shot"><img src="../images/systems-risk.png" alt="Real-time transaction risk alert dashboard" loading="lazy"></div>
-        <div class="body">
-          <h3>Real-time transaction risk alerts</h3>
-          <p>A rule engine detects large single transactions, high velocity and payout accounts shared across members, pushes alerts to a live dashboard and sends Telegram notifications.</p>
-          <ul>
-            <li>Duplicate alerts are merged; notifications filtered by currency and severity</li>
-            <li>SignalR live dashboard; messages in English, Chinese and Korean</li>
-            <li>49 automated tests</li>
-          </ul>
-          <div class="tags"><span>ASP.NET Core</span><span>SignalR</span><span>Telegram Bot</span><span>Rule engine</span></div>
-          <a class="link" href="https://github.com/Marc-YULIN/risk-alert-notifier">View source →</a>
-        </div>
-      </article>
-      <article class="work">
-        <div class="shot"><img src="../images/systems-faq.png" alt="Four-language FAQ chat widget" loading="lazy"></div>
-        <div class="body">
-          <h3>Four-language FAQ support bot</h3>
-          <p>Support in Traditional Chinese, English, Korean and Vietnamese: local search answers first, an LLM steps in only when confidence is low and may answer only from the FAQ, and anything else goes to a human.</p>
-          <ul>
-            <li>Custom BM25 with CJK n-grams and synonyms</li>
-            <li>88-question, four-language set for automatic hit-rate evaluation</li>
-            <li>71 automated tests</li>
-          </ul>
-          <div class="tags"><span>ASP.NET Core</span><span>BM25</span><span>Gemini</span><span>RAG</span></div>
-          <a class="link" href="https://github.com/Marc-YULIN/multilingual-faq-bot">View source →</a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>How we work together</h2>
-    <p class="lead">Fully remote. A small working version first, then more features as you need them.</p>
-    <div class="grid steps">
-      <div class="step"><h3>Tell me what you need</h3><p>Share examples (links, Excel files, how you do it today). Please remove personal data first.</p></div>
-      <div class="step"><h3>Plan and quote</h3><p>I explain feasibility, approach, timeline and cost, and flag anything out of scope up front.</p></div>
-      <div class="step"><h3>Early sample</h3><p>You review a small part first to confirm the direction before the full build.</p></div>
-      <div class="step"><h3>Delivery and support</h3><p>Code plus a written guide with screenshots, and a free bug-fix period after delivery.</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="notice">Not offered: bypassing logins or CAPTCHAs, collecting personal data, or scraping sites whose terms forbid it.</div>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="wrap">
-    © 2026 Marc Yeh | Source code: <a href="https://github.com/Marc-YULIN">github.com/Marc-YULIN</a>
-  </div>
-</footer>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senior Backend Engineer · Marc Yeh</title><meta name="description" content="Senior backend engineer working on C# and .NET integrations, failure recovery and multilingual FAQ evaluation.">
+<link rel="alternate" hreflang="zh-Hant" href="https://marc-yulin.github.io/"><link rel="alternate" hreflang="en" href="https://marc-yulin.github.io/en/">
+<style>*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;background:#f8f8f2;color:#102f32;font:16px/1.72 "Segoe UI","Microsoft JhengHei",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}h1,h2,h3,p,figure{margin:0}a{color:#065e55;text-underline-offset:5px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d97720;outline-offset:4px}.skip{position:absolute;top:-100px}.skip:focus{top:4px;background:#fff;padding:12px;z-index:9}.wrap{width:min(1140px,90%);margin:auto}.row,nav,.links,.bar,.legend{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.bar,.row{justify-content:space-between}.bar{padding:23px 0;border-bottom:1px solid #cdd8d1}.logo{display:flex;align-items:center;gap:12px;color:#102f32;font-size:22px;letter-spacing:-.7px;font-weight:750;text-decoration:none}.logo svg{width:38px;height:38px}nav{font-size:15px;gap:26px;font-weight:600}nav a{color:inherit;text-decoration:none}nav a:hover{text-decoration:underline}.lang{border:1px solid #a5b9b2;border-radius:30px;padding:5px 14px;font-size:14px}.hero,.duo{display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:6%;padding:76px 0}.hero>* , .duo>*{min-width:0}.eyebrow,.num,small,.mono{font:600 13px/1.55 Consolas,"Microsoft JhengHei",monospace;letter-spacing:.055em}.eyebrow{color:#087065;text-transform:uppercase;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";display:inline-block;width:23px;border-bottom:3px solid #db633b}h1{font-weight:750;font-size:clamp(35px,4.2vw,56px);line-height:1.25;letter-spacing:-.05em;margin:22px 0}html[lang=en] h1{font-size:clamp(40px,4.5vw,62px);line-height:1.07;letter-spacing:-.055em}em{font-style:normal;color:#087267}.lede{color:#425f5c;font-size:18px;max-width:59ch}.links{margin-top:26px;font-weight:650;gap:22px}.links a{font-size:15px}.cta{background:#123e3d;color:#fff;border-radius:7px;padding:12px 20px;text-decoration:none}.cta:hover{background:#075e52}.panel{background:#103538;color:#f1fbf8;border-radius:18px;box-shadow:0 14px 0 -6px #d5e5d8;padding:28px 32px;position:relative;overflow:hidden}.panel .row{border-bottom:1px solid #42615d;padding-bottom:15px;margin-bottom:20px;gap:8px}.panel .mono{color:#a4e6c7}.panel .dot{background:#a4e6c7;width:9px;height:9px;display:inline-block;border-radius:50%;margin-right:8px}.panel h2{font-size:23px;letter-spacing:-.025em}.panel p{font-size:15px;color:#d4e3df;margin:10px 0}.panel a{color:#a5ebc9;font-size:14px}.chart{display:grid;gap:13px;margin:22px 0}.line{display:grid;grid-template-columns:65px 1fr 21px;align-items:center;gap:11px;font-size:14px}.line strong{font-size:21px}.track{border-radius:4px;display:flex;gap:6px}.track i{display:block;flex:1;height:17px;border-radius:3px;background:#3a5959}.track .hot{background:#ffab82}.track .cold{background:#86e6be}.panel .links{margin-top:20px;gap:20px}.muted{color:#506765;font-size:15px}.band{border-block:1px solid #cdd8d1;background:#ebf0e8}.band .wrap{padding:38px 0;display:grid;grid-template-columns:25% 1fr;gap:6%;align-items:start}.band p{max-width:85ch}.num{color:#0b6b61;display:block;margin-bottom:12px}h2{font-size:clamp(26px,2.5vw,34px);letter-spacing:-.04em;line-height:1.32}h3{font-size:19px;line-height:1.35}h2+p,h3+p,p+p{margin-top:14px}.duo{grid-template-columns:1fr 1fr;padding:59px 0;border-bottom:1px solid #cdd8d1}.box{padding:25px 28px;border:1px solid #ccdad2;border-radius:14px;background:#fff}.box h3{margin-bottom:16px}.rail{display:flex;gap:6px;flex-wrap:wrap;margin:17px 0}.rail button,select{cursor:pointer;font:inherit;border:1px solid #b4c7bc;border-radius:6px;color:#254240;background:none;font-weight:600;padding:7px 14px}.rail button[aria-pressed=true]{background:#0b665d;color:#fff;border-color:#0b665d}.rail button:hover{border-color:#102f32}.meters{display:grid;grid-template-columns:1fr 1fr;gap:20px}.meters b{display:block;font-size:32px;letter-spacing:-1.1px}.meters div{font-size:14px}meter{width:100%;height:16px;display:block;margin:7px 0}meter::-webkit-meter-bar{border:0;background:#ebf0e8}meter::-webkit-meter-optimum-value{background:#158173}.insight{color:#405c59;min-height:3.4em;margin-top:15px;font-size:15px}.times{display:grid;grid-template-columns:repeat(4,1fr);padding:0;margin:13px 0 20px;list-style:none;gap:3px}.times li{border-top:3px solid #8fb5a9;padding-top:7px;position:relative;font-size:14px}.times b{display:block;font-size:22px}.times li:nth-child(3){border-color:#d86637;color:#ae410d}.times li:last-child{border-color:#087267;color:#087267}.career{padding:56px 0;display:grid;grid-template-columns:32% 1fr;gap:6%}.career article+article{border-top:1px solid #cdd8d1;margin-top:23px;padding-top:23px}.career p{margin:7px 0;color:#405c59}.career small{color:#17665e}footer{background:#113538;color:#e5efea;padding:30px 0}footer a{color:#afe9cd}.casehead{max-width:830px;padding:56px 0 34px}.casehead .lede{max-width:78ch}.flow{padding:28px;background:#103538;color:#eff8f5;border-radius:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.flow>div{border-top:2px solid #87d3b7;padding-top:10px}.flow b{color:#a4e6c7;font:600 14px Consolas,monospace}.flow h3{margin:12px 0}.flow p{font-size:15px;color:#dcebe7}.evidence{padding:46px 0}.evidence article{padding:22px 0;border-bottom:1px solid #cdd8d1;display:grid;grid-template-columns:29% 1fr;gap:5%}.evidence h2{margin-bottom:14px}.evidence small{color:#0b6b61}.evidence .box{margin-top:32px}.evidence .box p{margin-top:14px}.compact{font-size:14px}.source{font-size:14px;margin-top:14px;display:block}.narrow{max-width:78ch}
+@media(max-width:900px){.hero,.duo{grid-template-columns:1fr;gap:32px;padding:42px 0}.band .wrap,.career{grid-template-columns:1fr;gap:16px}.flow{grid-template-columns:1fr 1fr}.lede{font-size:17px}.panel{max-width:620px}.bar{gap:13px}nav{gap:14px}.career{padding:38px 0}.casehead{padding:40px 0 24px}.hero h1{font-size:clamp(31px,7.4vw,49px)}}
+@media(max-width:600px){.wrap{width:90%}.bar{padding:14px 0}.logo{font-size:20px;gap:7px}.logo svg{width:32px;height:32px}nav{font-size:14px;gap:12px}nav .wide{display:none}.lang{padding:4px 10px}.hero{padding:32px 0}.panel,.box,.flow{padding:21px}.panel .links{gap:10px 20px}.links{gap:16px;margin-top:20px}.links a{font-size:14px}.cta{padding:10px 13px}.eyebrow,.num{font-size:12px}.flow,.evidence article{grid-template-columns:1fr;gap:16px}.rail button{padding:8px 12px}.times li{font-size:12px}.times b{font-size:19px}.line{grid-template-columns:55px 1fr 16px}.band .wrap,.duo,.career,.evidence{padding:33px 0}.meters{gap:10px}h1{margin:16px 0}.panel h2{font-size:21px}.insight{min-height:0}html[lang=en] h1{font-size:37px}.hero br{display:none}.row{gap:13px}.compact{font-size:13px}}
+@media(max-width:380px){.bar{flex-wrap:wrap}.hero .links{gap:10px}.cta{padding:10px}.panel,.box{padding:16px}.logo svg{display:none}.lang{font-size:13px}nav{gap:8px}}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}.band h2{font-size:clamp(23px,2vw,28px)}.flow>div:last-child{border-color:#ffab82}.flow>div:last-child b{color:#ffba96}.flow+.muted{margin-top:13px}.casehead .eyebrow{margin-top:0!important}.rail button{min-height:44px}html[lang=en] .hero br{display:none} @media (max-width:600px){.bar nav{justify-content:space-between;flex-grow:1}.bar .logo{max-width:100%}html[lang=en] .bar .logo{width:100%}.panel .mono{font-size:12px}.times{gap:6px}}
+</style><script>
+function legacy(){
+ if(['#works','#systems'].includes(location.hash)) location.replace('services/index.html'+location.hash);
+}
+legacy();addEventListener('hashchange',legacy);
+</script></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header class="wrap bar"><a href="index.html" class="logo"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="9" fill="#113538"/><path d="M7 26V10l8 10 8-10v16" stroke="#a4ebc9" stroke-width="3.2" stroke-linejoin="round"/><circle cx="29" cy="24.5" r="2.4" fill="#ffab82"/></svg>Marc Yeh</a>
+<nav aria-label="Main"><a href="case/index.html">Case study</a><a class="wide" href="index.html#experience">Experience</a><a href="services/index.html">Services</a><a class="lang" data-lang href="../index.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></nav></header>
+<main id="content"><noscript><p><a id="works" href="services/index.html#works">Service projects</a> · <a id="systems" href="services/index.html#systems">Backend systems</a></p></noscript>
+<div class="wrap hero"><div>
+<span class="eyebrow">Senior Backend Engineer　/　C# · .NET</span>
+<h1>I build integrations <br><em>and the tools to test them.</em></h1><p class="lede">In nine years of software development I’ve worked on API integrations with over 20 providers. I make backend design decisions and review code for an international B2B platform. I also build diagnostics for multilingual support.</p>
+<div class="links"><a class="cta" href="case/index.html">Read the case study →</a><a href="#faq">Explore FAQ results ↓</a><a href="https://github.com/Marc-YULIN">GitHub ↗</a></div>
+</div><section id="write" class="panel"><div class="row"><span class="mono"><i class="dot"></i>LAB　01 / 03</span><span class="mono">8c47950</span></div>
+<h2>A timeout. Should we retry?</h2>
+<p>A write took effect but the response timed out. Two subsequent reads still showed the old list.</p>
+<div class="chart"><div class="line"><span>Before</span><div class="track"><i class="hot"></i><i class="hot"></i></div><strong>2</strong></div>
+<div class="line"><span>After</span><div class="track"><i class="cold"></i><i></i></div><strong>1</strong></div></div>
+<p>Bars count add calls. The revised worker keeps the write unresolved and checks again. This result uses a test double.</p>
+<div class="links"><a href="https://github.com/Marc-YULIN/ip-allowlist-manager/blob/8c47950fd52b8fca4095e4015e5b6dd302161a8d/tests/Allowlist.Tests/UncertainAddTests.cs">IP allowlist sync tests ↗</a></div></section></div>
+<section id="story" class="band"><div class="wrap"><div><span class="num">PROFESSIONAL WORK</span><h2>When a callback arrives twice</h2></div><div><p>I designed a shared callback interface with signature verification, idempotency keys and rules for valid state changes. I also built a callback simulator to reproduce retries and out-of-order delivery during integration tests.</p><p class="muted">The three independent demos use synthetic data. AI assisted with counterexamples, test code and review. Professional work is described separately.</p></div></div></section>
+<div class="wrap">
+<section class="duo" id="faq"><div><span class="num">02 / 03　·　MULTILINGUAL FAQ</span>
+<h2>Why withhold a correct top match?</h2>
+<p>The correct article ranked first for 21 of 24 challenge questions. None received a direct answer. Lowering the threshold to 0.50 added 14 direct answers, all on development questions.</p>
+<p class="muted">The threshold stayed at 0.62 pending independently labelled real queries. Synthetic tests cannot establish a live resolution rate.</p>
+<a class="source" href="https://github.com/Marc-YULIN/multilingual-faq-bot/blob/96167e36d8d1dfc41098e2e98107f627254b1c12/docs/release-evaluation.md">Read the evaluation method ↗</a></div>
+<div class="box"><h3>Compare answer thresholds</h3><div class="rail" role="group" aria-label="Threshold">
+<button type="button" data-n="19" aria-pressed="false">0.50</button><button type="button" data-n="5" aria-pressed="true">0.62</button><button type="button" data-n="1" aria-pressed="false">0.75</button></div>
+<div aria-live="polite"><div class="meters"><div>Development<b id="total">5 / 80</b><meter id="hits" max="80" value="5" aria-label="Development direct answers"></meter></div><div>Challenge<b>0 / 24</b><meter max="24" value="0" aria-label="Challenge direct answers"></meter></div></div>
+<p class="insight" id="explain">Baseline. Four challenge questions received suggestions and 20 went to fallback.</p></div>
+<p class="muted compact">In-scope synthetic questions only. With no direct answers, their precision is undefined.</p>
+<noscript>0.50 → 19/80 · 0.62 → 5/80 · 0.75 → 1/80</noscript></div></section>
+<section class="duo" id="redis"><div><span class="num">03 / 03　·　LOYALTY ENGINE</span><h2>Why did a 30-second breaker retry at 34 seconds?</h2>
+<p>The list was cached for five seconds after a database read at 29 seconds. The request at 30 seconds hit that cache. The request at 34 seconds reached Redis.</p>
+<p class="muted">This sequence uses a manual clock. Separate live Redis restart checks compared scores and ranks after a write during the outage.</p>
+<a class="source" href="https://github.com/Marc-YULIN/loyalty-engine/blob/124df1b3076d7f946114ea61a5f2542ef24d4d57/docs/recovery.md">Inspect the recovery and concurrent claim tests ↗</a></div>
+<div class="box"><h3>Same list, same campaign, no writes</h3>
+<ol class="times"><li><b>0 s</b>Fallback</li><li><b>29 s</b>SQLite</li><li><b>30 s</b>Cache hit</li><li><b>34 s</b>Redis</li></ol>
+<p class="muted">Three SQLite reads. Two served fallback requests, and one rebuilt the Redis projection.</p></div></section><section class="career" id="experience"><div><span class="num">EXPERIENCE</span><h2>Software development</h2></div><div><article><small>2020.04 — Present</small><h3>Senior software engineer</h3><p>Third-party API integrations, SQL Server query tuning and code review. Designed a support system combining FAQ retrieval and a language model for Traditional Chinese, English, Korean and Vietnamese.</p></article><article><small>2019.10 — 2020.02</small><h3>Junior software engineer</h3><p>Integrated external APIs and built custom administration features and reports.</p></article><article><small>2017.09 — 2019.10</small><h3>Application engineer</h3><p>Built internal query interfaces, integrated APIs and supported maintenance and releases.</p></article></div></section></div><script>const notes={"5": "Baseline. Four challenge questions received suggestions and 20 went to fallback.", "19": "14 more direct answers on development questions. No change on the challenge set.", "1": "Four fewer correct direct answers on the development set triggered a regression warning."};
+for(const button of document.querySelectorAll('[data-n]'))button.onclick=()=>{
+ for(const item of document.querySelectorAll('[data-n]'))item.setAttribute('aria-pressed',String(item===button));
+ const n=button.dataset.n;
+ document.querySelector('#total').textContent=n+' / 80';
+ document.querySelector('#hits').value=n;
+ document.querySelector('#explain').textContent=notes[n];
+ if(eventReady){history.replaceState(null,'','#faq');keepSection()}
+};
+let eventReady=false;
+const selectedThreshold=new URLSearchParams(location.search).get('threshold');
+for(const item of document.querySelectorAll('[data-n]'))if(item.textContent===selectedThreshold)item.click();
+eventReady=true;
+</script></main>
+<footer><div class="wrap row"><b>Marc Yeh · C# / .NET</b><div class="links" style="margin:0"><a href="https://github.com/Marc-YULIN">GitHub ↗</a><a href="services/index.html">Services ↗</a><a href="#content">Back to top ↑</a></div></div></footer><script>
+function keepSection(){
+ const link=document.querySelector('[data-lang]');
+ if(!link)return;
+ const hash=location.hash;
+ const allowed=['#works','#systems','#story','#write','#faq','#redis','#experience','#trace','#evidence','#decision'];
+ if(allowed.includes(hash))link.hash=hash;else link.hash='';
+ const selected=document.querySelector('button[data-n][aria-pressed=true]');
+ if(selected)link.search=hash==='#faq'?'?threshold='+selected.textContent:'';
+}
+keepSection();addEventListener('hashchange',keepSection);
+</script></body></html>
